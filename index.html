@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voar Mais Alto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, escolar, de viagem — clara para alunos que leem no telemóvel.
+   IDEA: um cartão de embarque por país; a página inicial é o painel de partidas.
+   PICTURE: ilustração ao amanhecer com o monumento do país e o avião da atividade.
+   COLOUR and TYPE: azul-céu profundo, branco, laranja de pista; Barlow Condensed + Nunito Sans.
+   LAYOUT: uma coluna no telemóvel; cartão largo com ilustração e dados em grelha no ecrã grande. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eaf2fb,#08162b);--card:light-dark(#ffffff,#10243f);--ink:light-dark(#0c1f38,#eaf2fb);
+--soft:light-dark(#4a5f7a,#a9bdd6);--line:light-dark(#d3e0ef,#24406a);--sky:#0b3a6f;--acc:#ff6b2c;--zone:light-dark(#f2f7fd,#0c1d35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{background:var(--sky);color:#fff;padding:14px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}
+.top b{font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.top span{font-size:14px;opacity:.85}
+.wrap{max-width:940px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,14px) 40px}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:22px;margin-bottom:6px}
+.lead{color:var(--soft);max-width:62ch;margin:10px 0 22px}
+/* painel de partidas */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:0;margin:0;list-style:none}
+.board a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-decoration:none}
+.board a:hover,.board a:focus-visible{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.board .fl{font-size:30px;line-height:1}
+.board strong{display:block;font-size:17px;line-height:1.2}
+.board small{color:var(--soft);font-size:13px}
+.board .code{margin-left:auto;font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero-home{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:26px}
+.hero-home .txt{padding:18px clamp(16px,3vw,28px) 22px}
+/* cartão de embarque */
+.pass{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(11,58,111,.5)}
+.scene{position:relative;background:#8fc1e8}
+.scene svg{display:block;width:100%;height:auto;max-height:420px}
+.badge{position:absolute;left:clamp(12px,3vw,24px);bottom:clamp(10px,2.5vw,20px);display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);color:#0c1f38;border-radius:14px;padding:8px 16px 8px 10px}
+.badge .fl{font-size:clamp(36px,7vw,52px);line-height:1}
+.badge h1{font-size:clamp(30px,6vw,48px)}
+.ribbon{display:flex;height:8px}.ribbon i{flex:1}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px dashed var(--line)}
+.strip div{padding:12px 14px;border-right:1px solid var(--line)}
+.strip div:last-child{border-right:0}
+.strip small{display:block;color:var(--soft);font-size:13px}
+.strip b{font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.strip .to b{color:var(--acc)}
+.body{padding:clamp(16px,3vw,28px);display:grid;gap:22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.facts div{background:var(--zone);border-radius:12px;padding:12px 14px}
+.facts dt{color:var(--soft);font-size:13px;font-weight:700}
+.facts dd{margin:2px 0 0;font-weight:800;font-size:17px;line-height:1.3}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.box p{margin:0}
+.box ul{margin:0;padding-left:20px}.box li+li{margin-top:6px}
+.think{background:var(--sky);color:#fff;border:0}
+.think h2{color:#ffd9b0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;font-weight:800;text-decoration:none;background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
+.nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700}
+.note{color:var(--soft);font-size:13px;margin-top:18px}
+footer{background:var(--sky);color:#fff;padding:18px max(5vw,16px);font-size:14px;text-align:center}
+/* ilustração */
+.f{fill:var(--far)}.n{fill:var(--near)}.l{fill:var(--lit)}.w{fill:#fff}.ws{fill:#d6e2ee}.wd{fill:#8aa3bf}.a{fill:#e2412b}
+.wa{fill:var(--water)}.wl{stroke:rgba(255,255,255,.55);stroke-width:2;fill:none;stroke-linecap:round}
+.sun{fill:var(--sun)}.st{fill:none;stroke:var(--near);stroke-linecap:round;stroke-width:4}.thin{stroke-width:2}
+.aur{fill:none;stroke:#5cf2b0;stroke-width:16;opacity:.45;stroke-linecap:round}.a2{stroke:#8affd6;opacity:.3;stroke-width:10}
+.smoke{fill:#c7d3df;opacity:.8}.sand{fill:var(--sand)}.sand2{fill:var(--sand2)}.pl{fill:#fff}.trail{stroke:#fff;stroke-width:2;stroke-dasharray:6 6;fill:none;opacity:.8}
+.star{fill:#fff;opacity:.8}.salt{fill:#eef4f8}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(2){border-right:0}.strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:no-preference){.plane{animation:fly 6s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(14px,-6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><b>Voar Mais Alto, Saber Mais e Ir Mais Longe</b><span>Escola Básica e Secundária Padre Manuel Álvares · 10 de dezembro de 2026</span></header>
+<main class="wrap" id="app"></main>
+<footer>10 de dezembro é o Dia Internacional dos Direitos Humanos — a Declaração Universal foi adotada pela ONU nesse dia, em 1948.</footer>
+<script>
+{
+/* ---------- desenho ---------- */
+const G=190;
+const p=(d,c)=>`<path class="${c}" d="${d}"/>`;
+const r=(x,y,w,h,c)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const ci=(x,y,rr,c)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${rr}"/>`;
+const el=(x,y,rx,ry,c)=>`<ellipse class="${c}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+const sun=(x=320,y=60,rr=24)=>ci(x,y,rr,'sun');
+const ground=(c='n')=>r(0,G,400,40,c);
+const water=(y=G)=>r(0,y,400,230-y,'wa')+p(`M30 ${y+12}h40M140 ${y+22}h60M270 ${y+10}h50M330 ${y+28}h40`,'wl');
+const mt=(x,w,h,snow=0,c='f')=>p(`M${x-w/2} ${G}L${x} ${G-h}L${x+w/2} ${G}Z`,c)+(snow?p(`M${x-w*.11} ${G-h*.78}L${x} ${G-h}L${x+w*.11} ${G-h*.78}L${x+w*.04} ${G-h*.73}L${x-w*.02} ${G-h*.8}L${x-w*.06} ${G-h*.74}Z`,'w'):'');
+const hill=(a,b,c='f')=>p(`M0 ${G}V${a}Q120 ${a-30} 200 ${(a+b)/2}T400 ${b}V${G}Z`,c);
+const pyr=(x,w,h)=>p(`M${x-w/2} ${G}L${x} ${G-h}L${x+w*.08} ${G}Z`,'l')+p(`M${x} ${G-h}L${x+w/2} ${G}H${x+w*.08}Z`,'n');
+const step=(x,w,h,n)=>{let s='';const sh=h/(n+1);for(let i=0;i<n;i++){const ww=w*(1-i/(n+.7));s+=r(x-ww/2,G-sh*(i+1),ww,sh+.5,i%2?'l':'n')}
+  return s+r(x-w*.11,G-h,w*.22,sh+.5,'n')+p(`M${x-w*.06} ${G}L${x-w*.045} ${G-h+sh}H${x+w*.045}L${x+w*.06} ${G}Z`,'l')};
+const cols=(x,w,h,n)=>{const b=G-h*.12,ch=h*.55,top=b-ch,cw=w/(n*2+1);let s=r(x-w/2,b,w,h*.12,'n');
+  for(let i=0;i<n;i++)s+=r(x-w/2+cw*(2*i+1),top,cw,ch,'n');
+  return s+r(x-w/2-2,top-h*.1,w+4,h*.1,'n')+p(`M${x-w/2-4} ${top-h*.1}L${x} ${G-h}L${x+w/2+4} ${top-h*.1}Z`,'n')};
+const crenel=(x,y,w,n,c='n')=>{let s='';const u=w/(2*n-1);for(let i=0;i<n;i++)s+=r(x+i*2*u,y-5,u,5,c);return s};
+const tower=(x,w,h)=>r(x-w*.95,G-h*.32,w*1.9,h*.32,'n')+crenel(x-w*.95,G-h*.32,w*1.9,7)+r(x-w/2,G-h,w,h,'n')+crenel(x-w/2,G-h,w,4)
+  +r(x-w*.12,G-h*.75,w*.24,h*.12,'l')+r(x-w*.12,G-h*.52,w*.24,h*.1,'l')+r(x-w*.8,G-h*.22,w*.18,h*.1,'l')+r(x+w*.62,G-h*.22,w*.18,h*.1,'l')
+  +ci(x-w/2,G-h*.9,w*.13,'n')+ci(x+w/2,G-h*.9,w*.13,'n');
+const eiffel=(x,h)=>p(`M${x-h*.3} ${G}Q${x-h*.1} ${G-h*.4} ${x-h*.035} ${G-h*.82}L${x} ${G-h}L${x+h*.035} ${G-h*.82}Q${x+h*.1} ${G-h*.4} ${x+h*.3} ${G}H${x+h*.17}Q${x} ${G-h*.3} ${x-h*.17} ${G}Z`,'n')+r(x-h*.17,G-h*.3,h*.34,h*.035,'n')+r(x-h*.075,G-h*.6,h*.15,h*.03,'n');
+const dome=(x,w,h,mins,c='n',dc='l')=>{const yb=G-h*.45;let s=r(x-w*.5,yb,w,h*.45,c)
+  +p(`M${x-w*.3} ${yb}C${x-w*.38} ${yb-h*.25} ${x-w*.06} ${yb-h*.32} ${x} ${yb-h*.5}C${x+w*.06} ${yb-h*.32} ${x+w*.38} ${yb-h*.25} ${x+w*.3} ${yb}Z`,c)
+  +r(x-1,G-h,2,h*.07,c)+p(`M${x-w*.1} ${G}V${G-h*.25}Q${x} ${G-h*.37} ${x+w*.1} ${G-h*.25}V${G}Z`,dc);
+  if(mins)for(const m of [-1,1]){const mx=x+m*w*.85;s+=r(mx-3.5,G-h*.8,7,h*.8,c)+p(`M${mx-5} ${G-h*.8}Q${mx} ${G-h*.95} ${mx+5} ${G-h*.8}Z`,c)}
+  return s};
+const stupa=(x,w,h,c='n')=>r(x-w*.6,G-h*.12,w*1.2,h*.12,c)+r(x-w*.45,G-h*.22,w*.9,h*.1,c)+p(`M${x-w*.4} ${G-h*.22}C${x-w*.4} ${G-h*.55} ${x-w*.12} ${G-h*.6} ${x-w*.06} ${G-h*.68}L${x} ${G-h}L${x+w*.06} ${G-h*.68}C${x+w*.12} ${G-h*.6} ${x+w*.4} ${G-h*.55} ${x+w*.4} ${G-h*.22}Z`,c);
+const roof=(x,y,rw,th,c='n')=>p(`M${x-rw} ${y}Q${x-rw*.75} ${y-th*.2} ${x-rw*.62} ${y-th}H${x+rw*.62}Q${x+rw*.75} ${y-th*.2} ${x+rw} ${y}Z`,c);
+const hall=(x,w,h)=>r(x-w*.42,G-h*.45,w*.84,h*.45,'n')+roof(x,G-h*.42,w*.6,h*.22)+r(x-w*.3,G-h*.72,w*.6,h*.1,'n')+roof(x,G-h*.68,w*.46,h*.32)
+  +r(x-w*.3,G-h*.35,w*.12,h*.35,'l')+r(x-w*.06,G-h*.35,w*.12,h*.35,'l')+r(x+w*.18,G-h*.35,w*.12,h*.35,'l');
+const arches=(x,w,h,rows,nc,c='n')=>{let d=`M${x-w/2} ${G}V${G-h}H${x+w/2}V${G}Z`;const rh=h/rows,cw=w/nc,aw=cw*.55;
+  for(let i=0;i<rows;i++)for(let j=0;j<nc;j++){const hx=x-w/2+j*cw+(cw-aw)/2,yb=G-i*rh-rh*.14,hh=rh*.62;d+=`M${hx} ${yb}V${yb-hh+aw/2}A${aw/2} ${aw/2} 0 0 1 ${hx+aw} ${yb-hh+aw/2}V${yb}Z`}
+  return `<path class="${c}" fill-rule="evenodd" d="${d}"/>`};
+const opera=x=>r(x-80,G-12,170,12,'n')+[[x-70,60,46],[x-28,52,40],[x+8,46,34],[x+40,38,26]].map(([o,s,h])=>p(`M${o} ${G-12}Q${o+s*.15} ${G-12-h} ${o+s} ${G-12-h*1.05}Q${o+s*.55} ${G-12-h*.45} ${o+s*.95} ${G-12}Z`,'w')).join('');
+const gate=(x,w,h)=>{let s=r(x-w/2,G-h*.08,w,h*.08,'n');const cw=w/13;for(let i=0;i<6;i++)s+=r(x-w/2+cw*(i*2.2+.5),G-h*.64,cw,h*.56,'n');
+  return s+r(x-w/2-3,G-h*.78,w+6,h*.14,'n')+r(x-w*.2,G-h*.87,w*.4,h*.09,'n')+p(`M${x-w*.1} ${G-h*.87}Q${x-w*.08} ${G-h} ${x} ${G-h*.97}Q${x+w*.08} ${G-h} ${x+w*.1} ${G-h*.87}Z`,'n')};
+const spire=(sx,sw,sh,c='n')=>p(`M${sx-sw/2} ${G}V${G-sh*.5}Q${sx-sw/2} ${G-sh*.85} ${sx} ${G-sh}Q${sx+sw/2} ${G-sh*.85} ${sx+sw/2} ${G-sh*.5}V${G}Z`,c);
+const cristo=(x,y,s)=>r(x-s*.1,y-s*.02,s*.2,s*.14,'n')+p(`M${x-s*.12} ${y}L${x-s*.06} ${y-s*.75}H${x+s*.06}L${x+s*.12} ${y}Z`,'n')+r(x-s*.5,y-s*.73,s,s*.08,'n')+ci(x,y-s*.85,s*.08,'n');
+const palm=(x,h,lean=8)=>{const tx=x+lean,ty=G-h;return p(`M${x-3} ${G}Q${x+lean*.2} ${G-h*.5} ${tx-1.5} ${ty}h3Q${x+lean*.2+3} ${G-h*.5} ${x+3} ${G}Z`,'n')
+  +`<path class="st" d="M${tx} ${ty}q-14 -6 -30 6M${tx} ${ty}q14 -6 30 6M${tx} ${ty}q-10 -14 -24 -10M${tx} ${ty}q10 -14 24 -10M${tx} ${ty}q2 -12 -2 -22"/>`};
+const pine=(x,h,c='n')=>p(`M${x} ${G-h}L${x+h*.22} ${G-h*.55}H${x+h*.1}L${x+h*.3} ${G-h*.15}H${x+h*.04}V${G}H${x-h*.04}V${G-h*.15}H${x-h*.3}L${x-h*.1} ${G-h*.55}H${x-h*.22}Z`,c);
+const acacia=(x,h,c='n')=>p(`M${x-2} ${G}L${x-1} ${G-h*.7}L${x-h*.25} ${G-h*.84}L${x-h*.22} ${G-h*.88}L${x} ${G-h*.76}L${x+h*.22} ${G-h*.9}L${x+h*.25} ${G-h*.86}L${x+2} ${G-h*.68}L${x+3} ${G}Z`,c)+el(x,G-h*.92,h*.5,h*.1,c);
+const baobab=(x,h)=>p(`M${x-h*.18} ${G}Q${x-h*.12} ${G-h*.45} ${x-h*.1} ${G-h*.7}L${x-h*.3} ${G-h*.9}L${x-h*.26} ${G-h*.94}L${x-h*.06} ${G-h*.78}L${x-h*.03} ${G-h}H${x+h*.01}L${x+h*.03} ${G-h*.8}L${x+h*.28} ${G-h*.96}L${x+h*.31} ${G-h*.92}L${x+h*.1} ${G-h*.7}Q${x+h*.12} ${G-h*.45} ${x+h*.18} ${G}Z`,'n')
+  +el(x-h*.28,G-h*.95,h*.1,h*.05,'n')+el(x+h*.3,G-h*.97,h*.1,h*.05,'n')+el(x-h*.01,G-h*1.02,h*.08,h*.05,'n');
+const cypress=(x,h)=>el(x,G-h/2,h*.12,h/2,'n');
+const cactus=(x,h)=>`<path class="st" style="stroke-width:${h*.14}" d="M${x} ${G}V${G-h}M${x} ${G-h*.45}h${-h*.25}V${G-h*.75}M${x} ${G-h*.35}h${h*.22}v${-h*.25}"/>`;
+const balloon=(x,y,rr,col)=>`<path style="fill:${col}" d="M${x-rr} ${y}A${rr} ${rr} 0 1 1 ${x+rr} ${y}Q${x+rr} ${y+rr*.6} ${x+rr*.25} ${y+rr*1.3}H${x-rr*.25}Q${x-rr} ${y+rr*.6} ${x-rr} ${y}Z"/>`
+  +p(`M${x} ${y-rr}Q${x-rr*.45} ${y} ${x-rr*.12} ${y+rr*1.3}H${x+rr*.12}Q${x+rr*.45} ${y} ${x} ${y-rr}Z`,'w')+r(x-rr*.2,y+rr*1.5,rr*.4,rr*.3,'n');
+const fairy=(x,h)=>p(`M${x-h*.2} ${G}Q${x-h*.08} ${G-h*.5} ${x-h*.05} ${G-h*.85}H${x+h*.05}Q${x+h*.08} ${G-h*.5} ${x+h*.2} ${G}Z`,'f')+el(x,G-h*.88,h*.11,h*.07,'n');
+const houses=x=>{const c=['#c8553d','#e0a458','#9c6b4a','#d9b26f','#a63d40','#e8c07d'];let s='';for(let i=0;i<6;i++){const hx=x+i*24,hh=48+(i*13)%18;
+  s+=`<path style="fill:${c[i]}" d="M${hx} ${G}V${G-hh}L${hx+12} ${G-hh-12}L${hx+24} ${G-hh}V${G}Z"/>`;for(let k=0;k<3;k++)s+=r(hx+5,G-hh+6+k*14,5,7,'ws')+r(hx+14,G-hh+6+k*14,5,7,'ws')}return s};
+const fort=(x,w,h)=>r(x-w/2,G-h*.55,w,h*.55,'w')+crenel(x-w/2,G-h*.55,w,9,'w')+r(x+w*.12,G-h,w*.26,h*.45,'w')+crenel(x+w*.12,G-h,w*.26,3,'w')
+  +r(x+w*.3,G-h,w*.08,h,'ws')+r(x-w*.4,G-h*.4,w*.06,h*.12,'wd')+r(x-w*.2,G-h*.4,w*.06,h*.12,'wd')+r(x,G-h*.4,w*.06,h*.12,'wd')+r(x+w*.2,G-h*.8,w*.06,h*.12,'wd');
+const rock=(x,w,h)=>p(`M${x-w/2} ${G}C${x-w*.5} ${G-h*1.05} ${x+w*.35} ${G-h*1.2} ${x+w/2} ${G}Z`,'n')+p(`M${x-w*.25} ${G}C${x-w*.25} ${G-h*.7} ${x} ${G-h*.82} ${x+w*.1} ${G-h*.84}C${x-w*.08} ${G-h*.7} ${x-w*.12} ${G-h*.4} ${x-w*.1} ${G}Z`,'l');
+const karst=(x,w,h,c='n')=>p(`M${x-w/2} ${G}Q${x-w*.62} ${G-h} ${x-w*.05} ${G-h}Q${x+w*.55} ${G-h*.97} ${x+w/2} ${G}Z`,c);
+const table=(x,w,h,c='f')=>p(`M${x-w/2} ${G}L${x-w*.34} ${G-h}H${x+w*.3}L${x+w/2} ${G}Z`,c);
+const aurora=()=>`<path class="aur" d="M-10 70Q80 20 170 60T420 40"/><path class="aur a2" d="M-10 98Q100 52 200 86T420 70"/>`;
+const stars=()=>[[30,24],[90,50],[150,18],[210,40],[260,16],[350,30],[380,64],[120,80],[300,90]].map(([x,y])=>ci(x,y,1.4,'star')).join('');
+const birds=pts=>`<path class="st thin" d="${pts.map(([x,y])=>`M${x} ${y}q4 -4 8 0q4 -4 8 0`).join('')}"/>`;
+const torii=(x,h)=>r(x-h*.3,G-h*.85,h*.07,h*.85,'a')+r(x+h*.23,G-h*.85,h*.07,h*.85,'a')+p(`M${x-h*.45} ${G-h*.9}Q${x} ${G-h*.84} ${x+h*.45} ${G-h*.9}L${x+h*.5} ${G-h}Q${x} ${G-h*.94} ${x-h*.5} ${G-h}Z`,'a')+r(x-h*.36,G-h*.72,h*.72,h*.06,'a');
+const prayer=(x1,y1,x2,y2)=>{const cs=['#2f6fd6','#ffffff','#e2412b','#2ea05a','#f4c430'];let s=`<path class="st thin" d="M${x1} ${y1}Q${(x1+x2)/2} ${Math.max(y1,y2)+14} ${x2} ${y2}"/>`;
+  for(let i=1;i<10;i++){const t=i/10,x=x1+(x2-x1)*t,y=(1-t)**2*y1+2*(1-t)*t*(Math.max(y1,y2)+14)+t*t*y2;s+=`<rect style="fill:${cs[i%5]}" x="${x-3}" y="${y}" width="6" height="8"/>`}return s};
+const caravel=(x,y)=>p(`M${x-26} ${y}H${x+26}L${x+18} ${y+10}H${x-20}Z`,'n')+r(x-1,y-34,2,34,'n')+p(`M${x-15} ${y-30}Q${x} ${y-34} ${x+15} ${y-30}Q${x+17} ${y-16} ${x+15} ${y-4}H${x-15}Q${x-17} ${y-16} ${x-15} ${y-30}Z`,'w')+r(x-1.8,y-25,3.6,15,'a')+r(x-6,y-19.5,12,3.6,'a');
+const junk=(x,y)=>p(`M${x-24} ${y}H${x+24}L${x+16} ${y+9}H${x-18}Z`,'n')+p(`M${x-14} ${y-2}L${x-12} ${y-34}Q${x-2} ${y-26} ${x} ${y-2}Z`,'a')+p(`M${x+3} ${y-2}L${x+6} ${y-28}Q${x+15} ${y-22} ${x+16} ${y-2}Z`,'a');
+const capitol=(x,w,h)=>r(x-w/2,G-h*.35,w,h*.35,'n')+r(x-w*.14,G-h*.55,w*.28,h*.2,'n')+p(`M${x-w*.14} ${G-h*.55}A${w*.14} ${w*.14} 0 0 1 ${x+w*.14} ${G-h*.55}Z`,'n')+r(x-3,G-h,6,h*.45-w*.14+2,'n')
+  +[-.38,-.26,.22,.34].map(o=>r(x+w*o,G-h*.28,w*.04,h*.28,'l')).join('');
+const giraffe=(x,s)=>el(x,G-s*.58,s*.24,s*.1,'n')+[-.18,-.08,.1,.18].map(o=>r(x+s*o-1.5,G-s*.55,3,s*.55,'n')).join('')+p(`M${x+s*.12} ${G-s*.62}L${x+s*.3} ${G-s*1.15}L${x+s*.37} ${G-s*1.12}L${x+s*.24} ${G-s*.58}Z`,'n')+el(x+s*.38,G-s*1.16,s*.07,s*.035,'n');
+const volcano=(x,w,h)=>p(`M${x-w/2} ${G}L${x-w*.08} ${G-h}H${x+w*.08}L${x+w/2} ${G}Z`,'f')+ci(x+4,G-h-12,10,'smoke')+ci(x+16,G-h-26,14,'smoke')+ci(x+34,G-h-38,17,'smoke');
+const minaret=(x,w,h)=>r(x-w/2,G-h,w,h,'n')+r(x-w*.32,G-h*1.18,w*.64,h*.18,'n')+p(`M${x-w*.2} ${G-h*1.18}Q${x} ${G-h*1.3} ${x+w*.2} ${G-h*1.18}Z`,'n')+r(x-w*.15,G-h*.8,w*.3,h*.12,'l')+r(x-w*.15,G-h*.5,w*.3,h*.12,'l');
+const dunes=()=>p(`M0 ${G}V160Q90 130 180 165T400 150V${G}Z`,'sand')+p(`M0 ${G}V178Q120 150 250 182T400 172V${G}Z`,'sand2');
+const plane=`<path class="trail" d="M-10 56Q90 52 168 30"/><g class="plane"><g transform="translate(172 26) rotate(-14)"><path class="pl" d="M0 0h34q7 0 7 3.5T34 7H0Z M12 1L4 -13h6l12 14Z M12 6L4 20h6l12-14Z M1 1L-4 -8h5l6 9Z"/></g></g>`;
+
+const DAY={'--sky1':'#2f6db5','--sky2':'#8fc1e8','--sky3':'#ffd9b0','--far':'#5f84b3','--near':'#12304f','--lit':'#2e5f8f','--water':'#3f7fbf','--sun':'#ffb35c','--sand':'#d9a45f','--sand2':'#b97f3e'};
+const NIGHT={'--sky1':'#050d22','--sky2':'#132a55','--sky3':'#284a7c','--far':'#22406d','--near':'#081428','--lit':'#1c3a64','--water':'#163a6a','--sun':'#f3f0d8'};
+const SC={
+portugal:()=>sun(300,70)+water(G-14)+tower(170,34,120)+caravel(300,G-6)+birds([[220,60],[244,48]]),
+brasil:()=>sun(330,56,20)+hill(150,120)+p(`M0 ${G}V112Q60 90 120 70Q170 90 190 ${G}Z`,'n')+cristo(120,70,46)+p(`M250 ${G}C250 120 300 110 312 ${G}Z`,'n')+water(G-10),
+japao:()=>ci(300,62,26,'a')+mt(170,320,130,1)+ground()+torii(92,74)+birds([[240,40]]),
+india:()=>sun(80,60,20)+ground()+dome(200,120,150,1,'w','wd')+r(0,G-6,400,6,'n'),
+mexico:()=>sun(310,58)+ground()+step(190,200,110,8)+cactus(52,62)+cactus(350,48),
+'africa-do-sul':()=>sun(80,62)+table(210,300,96)+water(G-12)+birds([[310,50],[330,64]]),
+australia:()=>sun(320,62)+water(G-16)+opera(180)+r(0,G-16,400,4,'n'),
+alemanha:()=>sun(320,60)+ground()+gate(200,150,140),
+franca:()=>sun(80,60)+ground()+pine(70,40)+pine(340,46)+eiffel(200,170),
+china:()=>sun(320,56)+hill(130,100)+p(`M0 ${G}V150L80 120L150 140L230 102L310 132L400 112V${G}Z`,'n')
+  +`<path style="fill:none;stroke:var(--lit);stroke-width:8;stroke-linejoin:round" d="M0 150L80 120L150 140L230 102L310 132L400 112"/>`+r(74,104,14,18,'l')+r(224,86,14,18,'l')+r(304,116,14,18,'l'),
+italia:()=>sun(320,60)+ground()+arches(190,220,110,3,8)+cypress(40,70)+cypress(360,80),
+espanha:()=>sun(70,58)+ground()+spire(150,22,120)+spire(178,24,150)+spire(206,30,176)+spire(234,24,150)+spire(262,22,120)+r(140,G-50,132,50,'n'),
+quenia:()=>sun(250,110,40)+ground()+acacia(90,90)+acacia(330,64)+giraffe(210,90)+birds([[150,50],[170,40]]),
+tanzania:()=>sun(80,56,18)+p(`M30 ${G}L150 72Q200 62 250 72L370 ${G}Z`,'f')+p(`M136 88L150 72Q200 62 250 72L262 86L240 80L222 92L200 82L178 92L160 82Z`,'w')+ground()+acacia(70,58)+acacia(330,72),
+egito:()=>sun(310,56)+p(`M0 ${G}V176Q200 160 400 178V${G}Z`,'sand')+pyr(110,170,110)+pyr(240,130,84)+pyr(330,80,52)+palm(30,60,6),
+noruega:()=>stars()+aurora()+water(G-20)+p(`M0 ${G-20}V40Q40 60 70 120Q100 160 140 ${G-20}Z`,'n')+p(`M400 ${G-20}V60Q350 70 320 130Q300 160 250 ${G-20}Z`,'n')+mt(200,160,90,1)+r(0,G-20,400,4,'n'),
+argentina:()=>sun(70,56)+mt(210,320,140,1)+mt(330,180,90,1)+mt(80,180,80,1,'l')+ground()+birds([[260,40],[280,30],[300,46]]),
+marrocos:()=>sun(80,60)+dunes()+minaret(250,40,118)+palm(330,64,-8)+palm(360,50,8),
+tunisia:()=>sun(320,56)+p(`M0 ${G}V176Q200 166 400 180V${G}Z`,'sand')+arches(170,230,96,3,9)+palm(330,70,-6)+palm(370,56,8),
+grecia:()=>sun(310,56)+p(`M0 ${G}V160Q100 120 200 118T400 156V${G}Z`,'f')+cols(200,170,96,8)+r(0,G-4,400,30,'n'),
+peru:()=>sun(80,52,18)+mt(110,240,120)+p(`M210 ${G}C210 120 236 54 262 54C290 54 300 120 330 ${G}Z`,'n')+p(`M120 ${G}V150H220V${G}Z`,'l')+r(130,150,14,8,'n')+r(156,146,18,12,'n')+r(184,150,12,8,'n')+p('M110 170h120M110 180h120','wl'),
+venezuela:()=>sun(80,58)+table(240,280,140,'n')+r(222,62,10,128,'w')+el(227,G-4,22,8,'w')+ground()+palm(60,70,8)+palm(370,60,-8),
+tailandia:()=>sun(80,60)+water(G-10)+stupa(200,70,170)+stupa(120,40,96)+stupa(280,40,96)+palm(30,60,6)+palm(370,70,-8),
+nigeria:()=>sun(80,58)+ground()+rock(230,250,140)+palm(40,64,6)+palm(370,56,-6),
+canada:()=>sun(320,56)+mt(110,220,120,1)+mt(250,250,140,1)+water(G-18)+pine(30,70)+pine(60,56)+pine(350,80)+pine(380,60),
+turquia:()=>sun(320,58)+ground()+fairy(70,80)+fairy(110,110)+fairy(300,90)+fairy(350,120)+balloon(180,60,20,'#e2412b')+balloon(250,96,14,'#f4c430')+balloon(120,40,10,'#2ea05a'),
+'nova-zelandia':()=>sun(80,56,18)+mt(170,260,140,1)+mt(300,200,104,1)+water(G-16)+pine(360,60)+pine(380,46),
+colombia:()=>sun(320,62)+hill(140,120)+p(`M0 ${G}V160Q150 130 400 168V${G}Z`,'n')+palm(90,150,4)+palm(160,120,-4)+palm(250,160,6)+palm(330,110,-3),
+etiopia:()=>sun(320,56)+table(110,220,110)+table(290,200,88)+ground()+acacia(200,70)+acacia(370,50),
+'coreia-do-sul':()=>sun(320,56)+mt(120,280,100)+mt(290,240,80)+ground()+hall(200,190,120),
+islandia:()=>stars()+aurora()+p(`M70 ${G}C120 120 170 66 200 66C230 66 280 120 330 ${G}Z`,'f')+p('M188 76Q200 64 212 76L206 82L198 74L192 82Z','w')+water(G-14)+r(0,G-14,400,4,'n'),
+cuba:()=>sun(80,56)+ground()+capitol(210,200,150)+palm(40,80,6)+palm(370,70,-6),
+gana:()=>sun(320,56)+water(G-10)+fort(190,200,90)+palm(40,80,6)+palm(370,66,-8),
+vietname:()=>sun(300,60)+water(G-18)+karst(70,80,120,'f')+karst(180,70,90,'f')+karst(130,60,150)+karst(330,70,130)+junk(250,G-4),
+nepal:()=>sun(70,56,18)+mt(220,320,160,1)+mt(110,200,110,1,'l')+mt(340,180,100,1,'l')+ground()+prayer(20,120,180,140),
+suecia:()=>sun(70,58)+water(G-14)+r(0,G-14,400,4,'n')+r(110,G-70,8,56,'n')+houses(130)+spire(114,10,100),
+senegal:()=>sun(250,110,40)+ground()+baobab(110,120)+baobab(320,80),
+indonesia:()=>sun(320,56)+volcano(110,220,110)+ground()+step(250,200,80,6)+stupa(250,30,104),
+angola:()=>sun(320,56)+table(200,320,96,'n')+r(150,G-96,9,96,'w')+r(190,G-96,12,96,'w')+r(236,G-96,9,96,'w')+el(200,G-2,70,8,'w')+baobab(50,90)+palm(370,70,-6),
+bolivia:()=>sun(80,52,18)+mt(200,300,90)+mt(330,160,60,1)+r(0,G,400,40,'salt')+`<g transform="translate(0 ${2*G}) scale(1 -1)" opacity=".25">${mt(200,300,90)+mt(330,160,60,1)}</g>`
+};
+const scene=(id,big)=>{const night=['noruega','islandia'].includes(id);const v=night?{...DAY,...NIGHT}:DAY;
+  return `<svg preserveAspectRatio="xMidYMax slice" viewBox="0 ${big?0:10} 400 ${big?230:200}" role="img" aria-label="Ilustração" style="${Object.entries(v).map(([k,x])=>k+':'+x).join(';')}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".6" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky3)"/></linearGradient></defs><rect width="400" height="230" fill="url(#sky)"/>${SC[id]()}${plane}</svg>`};
+
+/* ---------- dados ---------- */
+const PP="Passaporte válido. Confirma antes se é preciso visto (Portal das Comunidades Portuguesas).";
+const CC="Cartão de Cidadão ou passaporte válido (espaço Schengen / Europa).";
+const D=[
+{id:"portugal",n:"Portugal",iso:"PRT",f:"🇵🇹",c:["#006600","#ff0000","#ffe000"],cap:"Lisboa",cont:"Europa",lng:"Português (e mirandês, a nível regional)",moe:"Euro (€)",pop:"≈ 10,7 milhões",fuso:"Mesma hora",prato:"Bacalhau, espetada madeirense e pastel de nata",lugar:"Torre de Belém e Mosteiro dos Jerónimos (Lisboa), Laurissilva da Madeira",fx:["As fronteiras de Portugal estão praticamente iguais desde o Tratado de Alcanizes, em 1297 — das mais antigas da Europa.","Portugal é o maior produtor mundial de cortiça."],q:"Portugal é um país de quem parte e de quem chega. O que podes fazer para que quem vem de outro país se sinta bem-vindo na tua escola?",doc:"Estás em casa! Em viagem dentro do país, leva o Cartão de Cidadão."},
+{id:"brasil",n:"Brasil",iso:"BRA",f:"🇧🇷",c:["#009c3b","#ffdf00","#002776"],cap:"Brasília",cont:"América do Sul",lng:"Português",moe:"Real (R$)",pop:"≈ 213 milhões",fuso:"−3 h",prato:"Feijoada, pão de queijo e açaí",lugar:"Cristo Redentor (Rio de Janeiro), Cataratas do Iguaçu, Amazónia",fx:["É o maior país da América do Sul e o país com mais falantes de português do mundo.","A maior parte da floresta amazónica, a maior floresta tropical do planeta, fica no Brasil."],q:"A Amazónia ajuda a regular o clima de todo o planeta. Que pequenos gestos do dia a dia ajudam a proteger as florestas?",doc:PP},
+{id:"japao",n:"Japão",iso:"JPN",f:"🇯🇵",c:["#ffffff","#bc002d"],cap:"Tóquio",cont:"Ásia",lng:"Japonês",moe:"Iene (¥)",pop:"≈ 124 milhões",fuso:"+9 h",prato:"Sushi, ramen e tempura",lugar:"Monte Fuji, templos de Quioto, Hiroxima",fx:["Os portugueses chegaram ao Japão em 1543; a palavra japonesa «pan» (pão) vem do português.","Em muitas escolas japonesas são os próprios alunos que limpam as salas de aula."],q:"No Japão, cuidar dos espaços comuns é responsabilidade de todos. Como podemos cuidar melhor da nossa escola?",doc:PP},
+{id:"india",n:"Índia",iso:"IND",f:"🇮🇳",c:["#ff9933","#ffffff","#138808"],cap:"Nova Deli",cont:"Ásia",lng:"Hindi e inglês (e mais 22 línguas reconhecidas)",moe:"Rupia indiana (₹)",pop:"≈ 1450 milhões",fuso:"+5 h 30 min",prato:"Caril, biryani e chapati",lugar:"Taj Mahal (Agra), Goa, rio Ganges",fx:["Desde 2023 é o país mais populoso do mundo.","Goa, Damão e Diu estiveram sob administração portuguesa até 1961."],q:"Na Índia convivem centenas de línguas e várias religiões. O que é preciso para que pessoas diferentes vivam juntas em paz?",doc:PP},
+{id:"mexico",n:"México",iso:"MEX",f:"🇲🇽",c:["#006847","#ffffff","#ce1126"],cap:"Cidade do México",cont:"América do Norte",lng:"Espanhol e 68 línguas indígenas reconhecidas",moe:"Peso mexicano",pop:"≈ 131 milhões",fuso:"−6 h",prato:"Tacos, guacamole e tamales",lugar:"Chichén Itzá, Teotihuacán, Cidade do México",fx:["O milho, o chocolate e o abacate têm origem nesta região do mundo.","O Dia de los Muertos é Património Cultural Imaterial da UNESCO."],q:"Os povos indígenas do México mantêm vivas as suas línguas. Porque é importante preservar as línguas e tradições de cada povo?",doc:PP},
+{id:"africa-do-sul",n:"África do Sul",iso:"ZAF",f:"🇿🇦",c:["#007a4d","#ffb612","#de3831","#002395","#000000"],cap:"Pretória (governo), Cidade do Cabo (parlamento) e Bloemfontein (tribunais)",cont:"África",lng:"12 línguas oficiais (ex.: zulu, xhosa, africânder, inglês e língua gestual)",moe:"Rand",pop:"≈ 63 milhões",fuso:"+2 h",prato:"Bobotie e braai (churrasco)",lugar:"Montanha da Mesa (Cidade do Cabo), Parque Nacional Kruger",fx:["Nelson Mandela tornou-se em 1994 o primeiro presidente eleito em eleições livres para todos, após o fim do apartheid.","O navegador português Bartolomeu Dias dobrou o Cabo da Boa Esperança em 1488."],q:"Nelson Mandela passou 27 anos preso por lutar pela igualdade. O que significa tratar todas as pessoas com os mesmos direitos?",doc:PP},
+{id:"australia",n:"Austrália",iso:"AUS",f:"🇦🇺",c:["#012169","#ffffff","#e4002b"],cap:"Camberra",cont:"Oceânia",lng:"Inglês",moe:"Dólar australiano",pop:"≈ 27 milhões",fuso:"+11 h",prato:"Churrasco («barbie»), meat pie e pavlova",lugar:"Ópera de Sydney, Grande Barreira de Coral, Uluru",fx:["A Grande Barreira de Coral é o maior sistema de recifes de coral do mundo.","Os povos aborígenes vivem na Austrália há mais de 60 000 anos."],q:"Os corais estão a perder a cor por causa do aquecimento dos oceanos. Como podemos ajudar a proteger os mares?",doc:PP},
+{id:"alemanha",n:"Alemanha",iso:"DEU",f:"🇩🇪",c:["#000000","#dd0000","#ffce00"],cap:"Berlim",cont:"Europa",lng:"Alemão",moe:"Euro (€)",pop:"≈ 83 milhões",fuso:"+1 h",prato:"Pretzel, salsichas e strudel de maçã",lugar:"Porta de Brandemburgo (Berlim), Castelo de Neuschwanstein",fx:["O Muro de Berlim caiu a 9 de novembro de 1989 e a Alemanha reunificou-se em 1990.","É o país mais populoso da União Europeia."],q:"Durante 28 anos um muro separou famílias em Berlim. Que «muros» invisíveis ainda separam as pessoas hoje?",doc:CC},
+{id:"franca",n:"França",iso:"FRA",f:"🇫🇷",c:["#0055a4","#ffffff","#ef4135"],cap:"Paris",cont:"Europa",lng:"Francês",moe:"Euro (€)",pop:"≈ 68 milhões",fuso:"+1 h",prato:"Croissant, baguete e crepes",lugar:"Torre Eiffel e Museu do Louvre (Paris), Monte Saint-Michel",fx:["É o país mais visitado do mundo por turistas.","Em 1789 foi aprovada em França a Declaração dos Direitos do Homem e do Cidadão."],q:"O lema francês é «Liberdade, Igualdade, Fraternidade». Qual destas três palavras é mais importante para ti? Porquê?",doc:CC},
+{id:"china",n:"China",iso:"CHN",f:"🇨🇳",c:["#de2910","#ffde00"],cap:"Pequim",cont:"Ásia",lng:"Chinês mandarim",moe:"Yuan (renminbi)",pop:"≈ 1410 milhões",fuso:"+8 h",prato:"Pato à Pequim, dim sum e arroz frito",lugar:"Grande Muralha, Cidade Proibida (Pequim), Guerreiros de Terracota",fx:["O papel, a bússola, a pólvora e a impressão foram inventados na China.","Macau foi administrado por Portugal até 1999."],q:"Muitas invenções chinesas mudaram o mundo inteiro. Que invenção achas que mais ajudou a humanidade?",doc:PP},
+{id:"italia",n:"Itália",iso:"ITA",f:"🇮🇹",c:["#009246","#ffffff","#ce2b37"],cap:"Roma",cont:"Europa",lng:"Italiano",moe:"Euro (€)",pop:"≈ 59 milhões",fuso:"+1 h",prato:"Pizza, massa e gelado",lugar:"Coliseu (Roma), Veneza, Torre de Pisa",fx:["É um dos países com mais sítios classificados como Património Mundial da UNESCO.","Dentro de Roma fica o Vaticano, o país mais pequeno do mundo."],q:"Monumentos com 2000 anos chegaram até nós porque foram protegidos. Que património da tua terra deve ser preservado?",doc:CC},
+{id:"espanha",n:"Espanha",iso:"ESP",f:"🇪🇸",c:["#aa151b","#f1bf00"],cap:"Madrid",cont:"Europa",lng:"Espanhol (e catalão, galego e basco nas suas regiões)",moe:"Euro (€)",pop:"≈ 49 milhões",fuso:"+1 h",prato:"Paella, tortilha e churros",lugar:"Sagrada Família (Barcelona), Alhambra (Granada)",fx:["A Sagrada Família, em Barcelona, está em construção desde 1882.","Portugal e Espanha partilham a Península Ibérica e uma das fronteiras mais antigas da Europa."],q:"Em Espanha falam-se várias línguas no mesmo país. Saber outras línguas aproxima as pessoas? Como?",doc:CC},
+{id:"quenia",n:"Quénia",iso:"KEN",f:"🇰🇪",c:["#000000","#bb0000","#006600","#ffffff"],cap:"Nairóbi",cont:"África",lng:"Suaíli e inglês",moe:"Xelim queniano",pop:"≈ 56 milhões",fuso:"+3 h",prato:"Ugali e nyama choma (carne grelhada)",lugar:"Reserva Masai Mara, Monte Quénia",fx:["Wangari Maathai foi a primeira mulher africana a receber o Prémio Nobel da Paz (2004), por plantar milhões de árvores.","Os atletas quenianos estão entre os melhores maratonistas do mundo."],q:"Wangari Maathai mudou o seu país plantando árvores. Que ação simples poderia mudar a tua comunidade?",doc:PP},
+{id:"tanzania",n:"Tanzânia",iso:"TZA",f:"🇹🇿",c:["#1eb53a","#fcd116","#000000","#00a3dd"],cap:"Dodoma (a maior cidade é Dar es Salaam)",cont:"África",lng:"Suaíli e inglês",moe:"Xelim tanzaniano",pop:"≈ 68 milhões",fuso:"+3 h",prato:"Ugali e pilau (arroz com especiarias)",lugar:"Monte Kilimanjaro, Parque Nacional do Serengeti, Zanzibar",fx:["O Kilimanjaro, com 5895 m, é a montanha mais alta de África.","Partilha o Lago Vitória, o maior lago de África, com o Quénia e o Uganda."],q:"O Serengeti protege milhões de animais selvagens. Porque é importante criar parques naturais?",doc:PP},
+{id:"egito",n:"Egito",iso:"EGY",f:"🇪🇬",c:["#ce1126","#ffffff","#000000"],cap:"Cairo",cont:"África",lng:"Árabe",moe:"Libra egípcia",pop:"≈ 107 milhões",fuso:"+2 h",prato:"Koshari e falafel",lugar:"Pirâmides de Gizé e Esfinge, templos de Luxor, rio Nilo",fx:["A Grande Pirâmide de Gizé é a única das Sete Maravilhas do Mundo Antigo que ainda existe.","O rio Nilo é um dos mais longos do mundo e quase toda a população vive junto às suas margens."],q:"Sem o Nilo não haveria Egito. Como devemos usar a água, um bem que é de todos?",doc:PP},
+{id:"noruega",n:"Noruega",iso:"NOR",f:"🇳🇴",c:["#ba0c2f","#ffffff","#00205b"],cap:"Oslo",cont:"Europa",lng:"Norueguês (e sami)",moe:"Coroa norueguesa",pop:"≈ 5,6 milhões",fuso:"+1 h",prato:"Salmão e bacalhau",lugar:"Fiordes do oeste, ilhas Lofoten, aurora boreal",fx:["O Prémio Nobel da Paz é entregue todos os anos em Oslo, a 10 de dezembro.","Grande parte do bacalhau que se come em Portugal vem da Noruega."],q:"Hoje, 10 de dezembro, é entregue o Nobel da Paz. Quem darias um prémio da paz na tua escola ou comunidade? Porquê?",doc:CC},
+{id:"argentina",n:"Argentina",iso:"ARG",f:"🇦🇷",c:["#74acdf","#ffffff","#f6b40e"],cap:"Buenos Aires",cont:"América do Sul",lng:"Espanhol",moe:"Peso argentino",pop:"≈ 46 milhões",fuso:"−3 h",prato:"Asado, empanadas e doce de leite",lugar:"Glaciar Perito Moreno, Cataratas do Iguaçu, Buenos Aires",fx:["O Aconcágua, com 6961 m, é a montanha mais alta das Américas.","O tango, nascido junto ao Rio da Prata, é Património Cultural Imaterial da UNESCO."],q:"Os glaciares da Patagónia guardam água doce. O que acontece aos glaciares quando o planeta aquece?",doc:PP},
+{id:"marrocos",n:"Marrocos",iso:"MAR",f:"🇲🇦",c:["#c1272d","#006233"],cap:"Rabat",cont:"África",lng:"Árabe e tamazight (berbere)",moe:"Dirham marroquino",pop:"≈ 37 milhões",fuso:"+1 h",prato:"Tajine e cuscuz",lugar:"Medinas de Marraquexe e Fez, deserto do Saara, Chefchaouen",fx:["No Estreito de Gibraltar, Marrocos fica a apenas 14 km da Europa.","A cidade portuguesa de Mazagão (El Jadida) é Património Mundial da UNESCO."],q:"Marrocos é vizinho da Península Ibérica. O que temos em comum com os nossos vizinhos do outro lado do mar?",doc:PP},
+{id:"tunisia",n:"Tunísia",iso:"TUN",f:"🇹🇳",c:["#e70013","#ffffff"],cap:"Tunes",cont:"África",lng:"Árabe",moe:"Dinar tunisino",pop:"≈ 12 milhões",fuso:"+1 h",prato:"Cuscuz, brik e harissa",lugar:"Ruínas de Cartago, anfiteatro de El Jem, Sidi Bou Said",fx:["Perto de Tunes ficam as ruínas de Cartago, uma das cidades mais poderosas da Antiguidade.","O Quarteto do Diálogo Nacional tunisino recebeu o Nobel da Paz em 2015 por ajudar a construir a democracia."],q:"Na Tunísia, o diálogo evitou conflitos. Como resolves um desacordo com um colega sem discutir?",doc:PP},
+{id:"grecia",n:"Grécia",iso:"GRC",f:"🇬🇷",c:["#0d5eaf","#ffffff"],cap:"Atenas",cont:"Europa",lng:"Grego",moe:"Euro (€)",pop:"≈ 10,4 milhões",fuso:"+2 h",prato:"Salada grega, souvlaki e moussaka",lugar:"Acrópole e Pártenon (Atenas), ilhas de Santorini, Olímpia",fx:["A democracia nasceu em Atenas, há cerca de 2500 anos.","Os Jogos Olímpicos tiveram origem em Olímpia, na Grécia Antiga."],q:"Democracia quer dizer «poder do povo». Como participas nas decisões da tua turma ou escola?",doc:CC},
+{id:"peru",n:"Peru",iso:"PER",f:"🇵🇪",c:["#d91023","#ffffff"],cap:"Lima",cont:"América do Sul",lng:"Espanhol, quíchua e aimará",moe:"Sol",pop:"≈ 34 milhões",fuso:"−5 h",prato:"Ceviche e batatas de muitas cores",lugar:"Machu Picchu, Cusco, Lago Titicaca",fx:["Machu Picchu, cidade inca nas montanhas, é uma das Novas Sete Maravilhas do Mundo.","A batata é originária dos Andes e no Peru há mais de 3000 variedades."],q:"A batata viajou dos Andes para o mundo inteiro. Que alimentos que comes vieram de outros continentes?",doc:PP},
+{id:"venezuela",n:"Venezuela",iso:"VEN",f:"🇻🇪",c:["#ffcc00","#00247d","#cf142b"],cap:"Caracas",cont:"América do Sul",lng:"Espanhol",moe:"Bolívar",pop:"≈ 28 milhões",fuso:"−4 h",prato:"Arepas e pabellón criollo",lugar:"Salto Ángel, Parque Nacional Canaima, ilha Margarita",fx:["O Salto Ángel é a queda de água mais alta do mundo, com 979 m.","Muitos madeirenses emigraram para a Venezuela e lá formaram uma das maiores comunidades portuguesas."],q:"Muitas famílias madeirenses têm ligação à Venezuela. Conheces alguém que emigrou ou regressou? O que sentiu ao mudar de país?",doc:PP},
+{id:"tailandia",n:"Tailândia",iso:"THA",f:"🇹🇭",c:["#a51931","#f4f5f8","#2d2a4a"],cap:"Banguecoque",cont:"Ásia",lng:"Tailandês",moe:"Baht",pop:"≈ 66 milhões",fuso:"+7 h",prato:"Pad thai e tom yum (sopa picante)",lugar:"Templos de Banguecoque (Wat Arun), Chiang Mai, ilhas do sul",fx:["Nunca foi colónia de um país europeu.","Portugal foi o primeiro país europeu a estabelecer relações com o antigo Sião, em 1511."],q:"A Tailândia é conhecida como «a terra dos sorrisos». Um sorriso pode mudar o dia de alguém? Como?",doc:PP},
+{id:"nigeria",n:"Nigéria",iso:"NGA",f:"🇳🇬",c:["#008751","#ffffff"],cap:"Abuja",cont:"África",lng:"Inglês (e hauçá, iorubá e igbo, entre mais de 500 línguas)",moe:"Naira",pop:"≈ 230 milhões",fuso:"+1 h",prato:"Arroz jollof e fufu",lugar:"Zuma Rock (perto de Abuja), Lagos, Bosque Sagrado de Osun-Osogbo",fx:["É o país mais populoso de África.","«Nollywood», o cinema nigeriano, é uma das indústrias que mais filmes produz no mundo."],q:"Na Nigéria falam-se mais de 500 línguas. Como é que as pessoas se entendem quando são tão diferentes?",doc:PP},
+{id:"canada",n:"Canadá",iso:"CAN",f:"🇨🇦",c:["#d52b1e","#ffffff"],cap:"Otava",cont:"América do Norte",lng:"Inglês e francês",moe:"Dólar canadiano",pop:"≈ 41 milhões",fuso:"−5 h",prato:"Poutine e panquecas com xarope de ácer",lugar:"Cataratas do Niágara, Montanhas Rochosas, Quebeque",fx:["É o segundo maior país do mundo em área e tem a costa mais longa do planeta.","Tem duas línguas oficiais: inglês e francês."],q:"O Canadá recebe pessoas de todo o mundo. O que precisa alguém que chega a um país novo para começar uma vida?",doc:PP},
+{id:"turquia",n:"Turquia",iso:"TUR",f:"🇹🇷",c:["#e30a17","#ffffff"],cap:"Ancara",cont:"Europa e Ásia",lng:"Turco",moe:"Lira turca",pop:"≈ 86 milhões",fuso:"+3 h",prato:"Kebab, baklava e chá",lugar:"Santa Sofia (Istambul), balões da Capadócia, Éfeso",fx:["Istambul fica em dois continentes, separados pelo estreito do Bósforo.","A capital não é Istambul, mas sim Ancara."],q:"A Turquia é uma ponte entre a Europa e a Ásia. Como podes ser uma «ponte» entre colegas que não se conhecem?",doc:PP},
+{id:"nova-zelandia",n:"Nova Zelândia",iso:"NZL",f:"🇳🇿",c:["#012169","#ffffff","#c8102e"],cap:"Wellington",cont:"Oceânia",lng:"Inglês, maori e língua gestual",moe:"Dólar neozelandês",pop:"≈ 5,3 milhões",fuso:"+13 h",prato:"Pavlova e hāngī (cozinhado na terra)",lugar:"Milford Sound, Alpes do Sul, Rotorua",fx:["Foi o primeiro país do mundo a dar às mulheres o direito de votar, em 1893.","O haka é uma dança tradicional do povo maori."],q:"Em 1893 as mulheres neozelandesas conquistaram o direito de voto. Porque é que votar é um direito tão importante?",doc:PP},
+{id:"colombia",n:"Colômbia",iso:"COL",f:"🇨🇴",c:["#fcd116","#003893","#ce1126"],cap:"Bogotá",cont:"América do Sul",lng:"Espanhol",moe:"Peso colombiano",pop:"≈ 53 milhões",fuso:"−5 h",prato:"Arepas e bandeja paisa",lugar:"Vale de Cocora, Cartagena das Índias, Caño Cristales",fx:["É o único país da América do Sul com costa no Pacífico e no mar das Caraíbas (Atlântico).","É o país do mundo com mais espécies de aves."],q:"A Colômbia assinou um acordo de paz em 2016, após décadas de conflito. O que é preciso para construir a paz depois de uma zanga?",doc:PP},
+{id:"etiopia",n:"Etiópia",iso:"ETH",f:"🇪🇹",c:["#078930","#fcdd09","#da121a"],cap:"Adis Abeba",cont:"África",lng:"Amárico (e oromo, tigrínia, somali e afar)",moe:"Birr",pop:"≈ 130 milhões",fuso:"+3 h",prato:"Injera com wat (guisado)",lugar:"Igrejas escavadas na rocha de Lalibela, Montes Simien",fx:["O café terá sido descoberto na Etiópia.","Tem um calendário próprio com 13 meses e é a sede da União Africana."],q:"A Etiópia é um dos países mais antigos do mundo. O que podemos aprender com a história de outros povos?",doc:PP},
+{id:"coreia-do-sul",n:"Coreia do Sul",iso:"KOR",f:"🇰🇷",c:["#ffffff","#cd2e3a","#0047a0","#000000"],cap:"Seul",cont:"Ásia",lng:"Coreano",moe:"Won",pop:"≈ 52 milhões",fuso:"+9 h",prato:"Kimchi e bibimbap",lugar:"Palácio Gyeongbokgung (Seul), ilha de Jeju",fx:["O alfabeto coreano, o hangul, foi criado no século XV pelo rei Sejong para que todos aprendessem a ler.","É um dos países mais avançados em tecnologia e internet."],q:"O rei Sejong criou um alfabeto simples para que todos pudessem ler. Porque é a educação um direito de todos?",doc:PP},
+{id:"islandia",n:"Islândia",iso:"ISL",f:"🇮🇸",c:["#02529c","#ffffff","#dc1e35"],cap:"Reiquiavique",cont:"Europa",lng:"Islandês",moe:"Coroa islandesa",pop:"≈ 390 mil",fuso:"Mesma hora",prato:"Peixe, borrego e skyr (iogurte)",lugar:"Géiseres, vulcões, glaciares e aurora boreal",fx:["O Althing, criado em 930, é um dos parlamentos mais antigos do mundo.","Há vários anos que é considerado o país com maior igualdade entre homens e mulheres."],q:"A Islândia é exemplo de igualdade entre rapazes e raparigas. Na tua escola, todos têm as mesmas oportunidades?",doc:CC},
+{id:"cuba",n:"Cuba",iso:"CUB",f:"🇨🇺",c:["#002a8f","#ffffff","#cf142b"],cap:"Havana",cont:"América Central (Caraíbas)",lng:"Espanhol",moe:"Peso cubano",pop:"≈ 10 milhões",fuso:"−5 h",prato:"Ropa vieja e arroz com feijão preto",lugar:"Havana Velha, Trinidad, Vale de Viñales",fx:["É a maior ilha das Caraíbas.","Nas ruas de Havana ainda circulam muitos carros antigos dos anos 50."],q:"Em Cuba, muitas coisas são reparadas e reutilizadas durante décadas. O que podes reutilizar em vez de deitar fora?",doc:PP},
+{id:"gana",n:"Gana",iso:"GHA",f:"🇬🇭",c:["#ce1126","#fcd116","#006b3f"],cap:"Acra",cont:"África",lng:"Inglês",moe:"Cedi",pop:"≈ 34 milhões",fuso:"Mesma hora",prato:"Arroz jollof, fufu e banku",lugar:"Castelo de São Jorge da Mina (Elmina), Parque Nacional de Kakum",fx:["Em 1957 foi o primeiro país da África subsariana a tornar-se independente.","O Castelo de Elmina foi construído pelos portugueses em 1482 e mais tarde usado no tráfico de pessoas escravizadas."],q:"Elmina lembra-nos o sofrimento da escravatura. Porque é importante conhecer e lembrar as partes difíceis da História?",doc:PP},
+{id:"vietname",n:"Vietname",iso:"VNM",f:"🇻🇳",c:["#da251d","#ffff00"],cap:"Hanói",cont:"Ásia",lng:"Vietnamita",moe:"Dong",pop:"≈ 101 milhões",fuso:"+7 h",prato:"Pho (sopa de massa) e banh mi",lugar:"Baía de Ha Long, Hoi An, delta do Mekong",fx:["A Baía de Ha Long tem quase 2000 ilhas e ilhéus de calcário.","É um dos maiores produtores de café e de arroz do mundo."],q:"Muito do arroz e café que consumimos vem de longe. Quem trabalha para que esses alimentos cheguem à nossa mesa?",doc:PP},
+{id:"nepal",n:"Nepal",iso:"NPL",f:"🇳🇵",c:["#dc143c","#003893","#ffffff"],cap:"Catmandu",cont:"Ásia",lng:"Nepali",moe:"Rupia nepalesa",pop:"≈ 30 milhões",fuso:"+5 h 45 min",prato:"Momos e dal bhat (arroz com lentilhas)",lugar:"Monte Evereste, Catmandu, Lumbini",fx:["O Evereste, com 8849 m, é a montanha mais alta do mundo.","É o único país com uma bandeira que não é retangular."],q:"Chegar ao topo do Evereste exige trabalho em equipa. Que «montanha» queres subir e quem te pode ajudar?",doc:PP},
+{id:"suecia",n:"Suécia",iso:"SWE",f:"🇸🇪",c:["#006aa7","#fecc00"],cap:"Estocolmo",cont:"Europa",lng:"Sueco",moe:"Coroa sueca",pop:"≈ 10,6 milhões",fuso:"+1 h",prato:"Almôndegas e kanelbullar (pãezinhos de canela)",lugar:"Gamla Stan (Estocolmo), Lapónia",fx:["Os Prémios Nobel (exceto o da Paz) são entregues em Estocolmo a 10 de dezembro — o dia desta atividade!","A lei sueca permite a todos passear livremente na natureza, desde que a respeitem."],q:"Na Suécia todos podem usar a natureza, mas têm de a deixar como a encontraram. Que regras devemos seguir quando estamos ao ar livre?",doc:CC},
+{id:"senegal",n:"Senegal",iso:"SEN",f:"🇸🇳",c:["#00853f","#fdef42","#e31b23"],cap:"Dacar",cont:"África",lng:"Francês (e wolof, muito falado)",moe:"Franco CFA",pop:"≈ 18 milhões",fuso:"Mesma hora",prato:"Thieboudienne (arroz com peixe) e yassa",lugar:"Ilha de Gorée, Lago Rosa, Dacar",fx:["A ilha de Gorée é um memorial do tráfico de pessoas escravizadas e Património Mundial da UNESCO.","O embondeiro (baobá) é o símbolo nacional do Senegal."],q:"A palavra wolof «teranga» significa hospitalidade. Como podemos praticar a teranga na nossa escola?",doc:PP},
+{id:"indonesia",n:"Indonésia",iso:"IDN",f:"🇮🇩",c:["#ce1126","#ffffff"],cap:"Jacarta (a nova capital, Nusantara, está em construção)",cont:"Ásia",lng:"Indonésio",moe:"Rupia indonésia",pop:"≈ 282 milhões",fuso:"+7 h",prato:"Nasi goreng (arroz frito) e rendang",lugar:"Templo de Borobudur, Bali, Parque Nacional de Komodo",fx:["É o maior arquipélago do mundo, com mais de 17 000 ilhas.","Só lá vive em liberdade o dragão-de-komodo, o maior lagarto do mundo."],q:"Muitas ilhas indonésias estão ameaçadas pela subida do mar. O que liga o nosso estilo de vida ao clima do planeta?",doc:PP},
+{id:"angola",n:"Angola",iso:"AGO",f:"🇦🇴",c:["#cc092f","#000000","#ffcb00"],cap:"Luanda",cont:"África",lng:"Português",moe:"Kwanza",pop:"≈ 37 milhões",fuso:"+1 h",prato:"Muamba de galinha e funje",lugar:"Quedas de Kalandula, Fortaleza de São Miguel (Luanda), Deserto do Namibe",fx:["Angola tornou-se independente a 11 de novembro de 1975.","No Deserto do Namibe vive a welwitschia, uma planta que pode viver mais de mil anos."],q:"Angola e Portugal partilham a língua portuguesa. O que nos une aos outros países que falam português?",doc:PP},
+{id:"bolivia",n:"Bolívia",iso:"BOL",f:"🇧🇴",c:["#d52b1e","#f9e300","#007934"],cap:"Sucre (constitucional) e La Paz (sede do governo)",cont:"América do Sul",lng:"Espanhol e 36 línguas indígenas (ex.: quíchua, aimará, guarani)",moe:"Boliviano",pop:"≈ 11,3 milhões",fuso:"−4 h",prato:"Salteñas (empadas) e sopa de amendoim",lugar:"Salar de Uyuni, Lago Titicaca, La Paz",fx:["O Salar de Uyuni é o maior deserto de sal do mundo.","La Paz, a cerca de 3600 m de altitude, é a sede de governo mais alta do mundo."],q:"A Bolívia reconhece oficialmente dezenas de povos indígenas. Porque é justo que cada povo seja reconhecido?",doc:PP}
+];
+
+/* ---------- vistas ---------- */
+const app=document.getElementById('app');
+const yt=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' país paisagens 4K');
+const wk=x=>'https://pt.wikipedia.org/w/index.php?search='+encodeURIComponent(x.n);
+const home=()=>{document.title='Voar Mais Alto';
+  app.innerHTML=`<section class="hero-home"><div class="scene">${scene('portugal',false)}</div><div class="txt"><h1>Voar Mais Alto, Saber Mais e Ir Mais Longe</h1><p class="lead">40 destinos, 40 cartões de embarque. Lê o QR code do teu país ou escolhe um destino no painel de partidas.</p></div></section>
+  <h2>Painel de partidas</h2><ul class="board">${D.map(x=>`<li><a href="#${x.id}"><span class="fl" aria-hidden="true">${x.f}</span><span><strong>${x.n}</strong><small>${x.cap.split(' (')[0]}</small></span><span class="code">${x.iso}</span></a></li>`).join('')}</ul>`;
+  scrollTo(0,0)};
+const view=x=>{const i=D.indexOf(x),pv=D[(i+38)%39],nx=D[(i+1)%39];document.title=x.n+' · Voar Mais Alto';
+  app.innerHTML=`<article class="pass">
+  <div class="scene">${scene(x.id,true)}<div class="badge"><span class="fl" aria-hidden="true">${x.f}</span><h1>${x.n}</h1></div></div>
+  <div class="ribbon">${x.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+  <div class="strip"><div><small>Partida</small><b>Escola PMA</b></div><div class="to"><small>Destino</small><b>${x.iso}</b></div><div><small>Voo</small><b>VMA ${String(i+1).padStart(2,'0')}</b></div><div><small>Embarque</small><b>10 dez 2026</b></div></div>
+  <div class="body">
+   <dl class="facts">
+    <div><dt>Capital</dt><dd>${x.cap}</dd></div><div><dt>Continente</dt><dd>${x.cont}</dd></div><div><dt>População</dt><dd>${x.pop}</dd></div>
+    <div><dt>Língua oficial</dt><dd>${x.lng}</dd></div><div><dt>Moeda</dt><dd>${x.moe}</dd></div><div><dt>Diferença horária</dt><dd>${x.fuso}</dd></div>
+   </dl>
+   <div class="two"><div class="box"><h2>Lugares a visitar</h2><p>${x.lugar}</p></div><div class="box"><h2>Para provar</h2><p>${x.prato}</p></div></div>
+   <div class="box"><h2>Sabias que…</h2><ul>${x.fx.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+   <div class="box think"><h2>Pensar como cidadão</h2><p>${x.q}</p></div>
+   <div class="box"><h2>Documentos para viajar</h2><p>${x.doc}</p></div>
+   <div class="btns"><a class="btn" href="${yt(x)}" target="_blank" rel="noopener">▶ Ver vídeos do país</a><a class="btn alt" href="${wk(x)}" target="_blank" rel="noopener">Saber mais na Wikipédia</a></div>
+  </div></article>
+  <nav class="nav"><a href="#${pv.id}">← ${pv.n}</a><a href="#">Todos os destinos</a><a href="#${nx.id}">${nx.n} →</a></nav>
+  <p class="note">População: estimativas recentes, arredondadas. Diferença horária: hora da capital em relação a Portugal, em dezembro.</p>`;
+  scrollTo(0,0)};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const x=D.find(d=>d.id===h);x?view(x):home()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
